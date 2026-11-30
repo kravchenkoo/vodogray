@@ -28,6 +28,16 @@ export const Home: Block = {
       ],
     },
     {
+      name: 'banner',
+      type: 'group',
+      fields: [
+        { name: 'enabled', type: 'checkbox', defaultValue: false },
+        { name: 'text', type: 'text', localized: true },
+        { name: 'url', type: 'text' },
+        { name: 'image', type: 'upload', relationTo: 'media' },
+      ],
+    },
+    {
       name: 'tableDiscount',
       type: 'group',
       fields: [

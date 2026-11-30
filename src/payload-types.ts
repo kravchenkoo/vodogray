@@ -166,6 +166,12 @@ export interface Page {
           label: string;
           url: string;
         };
+        banner?: {
+          enabled?: boolean | null;
+          text?: string | null;
+          url?: string | null;
+          image?: (number | null) | Media;
+        };
         tableDiscount: {
           tableHeader?: string | null;
           table: {
@@ -383,6 +389,14 @@ export interface PagesSelect<T extends boolean = true> {
                 | {
                     label?: T;
                     url?: T;
+                  };
+              banner?:
+                | T
+                | {
+                    enabled?: T;
+                    text?: T;
+                    url?: T;
+                    image?: T;
                   };
               tableDiscount?:
                 | T
