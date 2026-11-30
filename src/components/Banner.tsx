@@ -29,7 +29,7 @@ export function Banner({ banner }: { banner: BannerData }) {
         <p
           className={
             media?.url
-              ? 'absolute top-1/2 text-white text-lg p-8 md:text-5xl max-w-3/5 md:max-w-1/2 -translate-y-1/2 md:leading-22 font-bold'
+              ? 'absolute top-1/2 text-balance text-white text-lg p-8 lg:text-5xl max-w-3/5 lg:max-w-1/2 -translate-y-1/2 lg:leading-22 font-bold'
               : 'bg-[green] text-white p-4 text-4xl rounded-md'
           }
         >
