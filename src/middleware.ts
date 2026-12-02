@@ -24,7 +24,38 @@ export function middleware(request: NextRequest) {
     'go-http-client',
   ]
 
-  const isBlockedUA = !ua || blockedAgents.some((agent) => ua.includes(agent))
+  // Легітимні боти: пошук, Google Ads, прев'ю посилань у месенджерах/соцмережах.
+  // Їх НЕ можна блокувати, інакше Google Ads відхиляє оголошення (HTTP 403),
+  // а сайт випадає з пошуку.
+  const allowedBots = [
+    'googlebot',
+    'adsbot-google', // перевірка цільових сторінок Google Ads (вкл. AdsBot-Google-Mobile)
+    'mediapartners-google',
+    'google-inspectiontool',
+    'googleother',
+    'storebot-google',
+    'apis-google',
+    'feedfetcher-google',
+    'google-read-aloud',
+    'bingbot',
+    'adidxbot', // Microsoft Ads
+    'applebot',
+    'duckduckbot',
+    'yandex',
+    'facebookexternalhit',
+    'facebookcatalog',
+    'meta-externalagent',
+    'twitterbot',
+    'linkedinbot',
+    'telegrambot',
+    'whatsapp',
+    'viber',
+    'slackbot',
+    'discordbot',
+  ]
+
+  const isAllowedBot = allowedBots.some((bot) => ua.includes(bot))
+  const isBlockedUA = !isAllowedBot && (!ua || blockedAgents.some((agent) => ua.includes(agent)))
 
   if (isBlockedUA) {
     return new NextResponse('Forbidden', { status: 403 })
