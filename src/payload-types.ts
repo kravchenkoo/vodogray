@@ -168,7 +168,21 @@ export interface Page {
         };
         banner?: {
           enabled?: boolean | null;
-          text?: string | null;
+          text?: {
+            root: {
+              type: string;
+              children: {
+                type: string;
+                version: number;
+                [k: string]: unknown;
+              }[];
+              direction: ('ltr' | 'rtl') | null;
+              format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+              indent: number;
+              version: number;
+            };
+            [k: string]: unknown;
+          } | null;
           url?: string | null;
           image?: (number | null) | Media;
         };
