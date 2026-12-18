@@ -32,7 +32,7 @@ export const Home: Block = {
       type: 'group',
       fields: [
         { name: 'enabled', type: 'checkbox', defaultValue: false },
-        { name: 'text', type: 'text', localized: true },
+        { name: 'text', type: 'richText', localized: true },
         { name: 'url', type: 'text' },
         { name: 'image', type: 'upload', relationTo: 'media' },
       ],
